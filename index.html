@@ -16,13 +16,14 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef5fa,#0a1420);--ink:light-dark(#122334,#e9f3fb);--mut:light-dark(#5a7186,#9db3c6);--line:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));--g:light-dark(#2f7fd1,#7cc4ff);--lime:light-dark(#2f7fd1,#9fd6ff);--coral:#ff6f59;--money:light-dark(#12945a,#4fdc95);--am:light-dark(rgba(214,240,255,.75),rgba(110,190,255,.16));--pm:light-dark(rgba(226,224,255,.75),rgba(170,160,255,.16));--card:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--glass:light-dark(rgba(255,255,255,.5),rgba(18,32,48,.5));--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--nt:light-dark(rgba(196,214,236,.85),rgba(80,110,170,.22));--sh:light-dark(0 10px 30px rgba(40,90,140,.12),0 10px 30px rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(60vw 50vw at 10% 0%,light-dark(#cfeaff,#123a5c) 0,transparent 70%),radial-gradient(50vw 40vw at 95% 20%,light-dark(#e4e0ff,#2a2357) 0,transparent 70%),radial-gradient(60vw 50vw at 50% 100%,light-dark(#d9f6f4,#0f3a3f) 0,transparent 70%),var(--bg);background-attachment:fixed}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 50vw at 10% 0%,light-dark(#cfeaff,#123a5c) 0,transparent 70%),radial-gradient(50vw 40vw at 95% 20%,light-dark(#e4e0ff,#2a2357) 0,transparent 70%),radial-gradient(60vw 50vw at 50% 100%,light-dark(#d9f6f4,#0f3a3f) 0,transparent 70%),var(--bg)}
 h1,h2,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700}
 button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--ink);padding:0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--ink);padding:0 14px}
 button:hover{background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.12))}
 button:focus-visible,input:focus-visible,select:focus-visible,.day:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.glass,header .wrap,.pane,dialog{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.glass,header .wrap,.pane,dialog{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
 header{padding:16px 16px 0}
 .wrap{max-width:1240px;margin:0 auto;border-radius:22px;padding:20px}
 .panes{max-width:1240px;margin:0 auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -130,7 +131,8 @@ input[type=text],select,input[type=date]{height:44px;border:1px solid var(--edge
 .pri:hover{background:var(--g);filter:brightness(1.08)}
 .status{font-size:13px;color:var(--mut);margin-bottom:0}
 @supports not (backdrop-filter:blur(1px)){header .wrap,.pane{background:light-dark(rgba(255,255,255,.88),rgba(18,32,48,.92))}}
-@media (prefers-reduced-motion:no-preference){.day{transition:transform .12s,background .12s}.day:hover{transform:translateY(-1px)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.day{transition:transform .12s}.day:hover{transform:translateY(-1px)}}
+.grid{contain:layout paint}
 </style>
 </head>
 <body>
@@ -567,7 +569,7 @@ function saveRange(keys,abs){
 
 let loc=local();
 if(!loc&&SEED){loc=SEED;try{localStorage.setItem('kp',JSON.stringify(SEED))}catch(e){}}
-if(loc){if(loc.settings)settings=norm(loc.settings);if(loc.days)days=loc.days;if(loc.exps)exps=loc.exps}
+if(loc){if(loc.settings)settings=norm(loc.settings);if(loc.days)days=loc.days;if(loc.exps)exps=loc.exps;try{localStorage.setItem('kp',JSON.stringify({settings,days,exps}))}catch(e){}}
 render();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 }
